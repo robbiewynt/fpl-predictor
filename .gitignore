@@ -1,1 +1,9 @@
 fpl_venv
+
+# secrets
+fantasy_football_scout/data/log_in/
+
+# caches and generated files
+*.sqlite
+.ipynb_checkpoints/
+__pycache__/
