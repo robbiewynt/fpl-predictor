@@ -8,3 +8,6 @@ fantasy_football_scout/data/log_in/
 .ipynb_checkpoints/
 __pycache__/
 fantasy_football_scout/data/new_final_dataset.csv
+
+# local-only notes
+private_notes/
