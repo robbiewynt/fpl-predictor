@@ -7,3 +7,4 @@ fantasy_football_scout/data/log_in/
 *.sqlite
 .ipynb_checkpoints/
 __pycache__/
+fantasy_football_scout/data/new_final_dataset.csv
