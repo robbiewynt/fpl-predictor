@@ -183,7 +183,7 @@ expected points = P(plays) × (appearance points + E[points | plays])
 
 - GW+2 / GW+3: the same features, but the target is points 2–3 *gameweeks* ahead, joined by gameweek/date (not just "next row", which skips blanks and crosses seasons).
 - Retrain the chosen model on all 8 seasons.
-- Only then: scrape 2026/27 so far, run it through `data_transformation`, and point `scripts/predict_fpl.py` at real current-gameweek rows.
+- Only then: scrape 2026/27 so far, run it through `04_data_transformation`, and point `scripts/predict_fpl.py` at real current-gameweek rows.
 
 ---
 
