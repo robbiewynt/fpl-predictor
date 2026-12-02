@@ -32,9 +32,32 @@ Started 2026-12-01. About 3–4 hours a week. 14 weeks plus 2 buffer weeks, so e
 
 The harness takes a **list of cutoff dates**, so the same code can also retrain monthly or weekly (Week 6 tests whether that matters).
 
+### Notebooks
+
+All notebooks live in `fantasy_football_scout/notebooks/`. The number is the order they run in. `xx_` marks scratch notebooks that aren't part of the pipeline. Old notebooks that the plan no longer uses live in `fantasy_football_scout/archive/`.
+
+| # | Notebook | Week | What it does |
+|---|---|---|---|
+| 01 | `01_data_scraping.ipynb` | done | Scrapes match and player stats from Fantasy Football Scout |
+| 02 | `02_player_lookalikes.ipynb` | done | Matches new players to lookalikes (writes `player_lookalike.csv`) |
+| 03 | `03_player_lookalikes_update.ipynb` | done | Adds the 2025/26 lookalikes (writes `player_lookalike_v2.csv`) |
+| 04 | `04_data_transformation.ipynb` | done | Builds the form/class features (writes `masterFinalDataset.csv`) |
+| 05 | `05_explore_know_the_data.ipynb` | 1 | Row structure, target, leakage audit, lookalikes |
+| 06 | `06_explore_find_signal.ipynb` | 2 | Which features carry signal |
+| 07 | `07_evaluation_harness.ipynb` | 3 (+4) | Folds and metrics; imports from `fpl` after Week 4 |
+| 08 | `08_baselines.ipynb` | 5 | B0–B4 |
+| 09 | `09_ridge.ipynb` | 6 | Ridge and the yearly vs monthly retraining experiment |
+| 10 | `10_model_comparison.ipynb` | 7 | Ridge vs gradient boosting vs Poisson/Tweedie |
+| 11 | `11_tuning_and_significance.ipynb` | 8 | Tuning on the last training season; bootstrap |
+| 12 | `12_calibration.ipynb` | 9 | Reliability plot and interval coverage |
+| 13 | `13_final_check_2025_26.ipynb` | 11 | The one-time locked 2025/26 check |
+
+Weeks 4, 10 and 12–14 are package code, not notebooks.
+
 ---
 
 ## Week 1 – Exploration A: know the data (notebook)
+Notebook: `05_explore_know_the_data.ipynb`  
 Learn: `groupby`, `shift`, `rolling`, and checking a dataset's assumptions.
 
 - [ ] Load the snapshot, add a `season` column, drop 2025/26
@@ -45,6 +68,7 @@ Learn: `groupby`, `shift`, `rolling`, and checking a dataset's assumptions.
 - [ ] Each section ends with "Finding → Decision"
 
 ## Week 2 – Exploration B: find the signal (notebook)
+Notebook: `06_explore_find_signal.ipynb`  
 Learn: binned-mean plots, rank correlation, telling signal from noise.
 
 - [ ] Spearman correlation of every feature with `FPL_points`, per position, ranked
@@ -56,6 +80,7 @@ Learn: binned-mean plots, rank correlation, telling signal from noise.
 - [ ] Notebook passes Restart & Run All; decisions collected in `results/eda_findings.md`, including a shortlist of about 8 features
 
 ## Week 3 – Evaluation harness (notebook)
+Notebook: `07_evaluation_harness.ipynb`  
 Learn: designing a reusable function.
 
 - [ ] `make_folds(df, cutoffs)` yields `(train, test)` pairs: train is everything before a cutoff, test runs up to the next cutoff
@@ -73,6 +98,7 @@ Learn: packages, editable installs (`pip install -e .`), pytest.
 - [ ] The Week 3 notebook now uses `from fpl.evaluation import evaluate` and gives identical numbers
 
 ## Week 5 – Baselines (notebook)
+Notebook: `08_baselines.ipynb`  
 Learn: why baselines come first; reading noisy metrics fold by fold.
 
 - [ ] B0 global mean, B1 position mean, B2 `form_points/4`, B3 `class_points/15`, B4 blend (weight chosen on training seasons only)
@@ -80,6 +106,7 @@ Learn: why baselines come first; reading noisy metrics fold by fold.
 - [ ] I can say which baseline is the one to beat, and by how much it beats B1
 
 ## Week 6 – Ridge and the retraining experiment (notebook)
+Notebook: `09_ridge.ipynb`  
 Learn: how sklearn `Pipeline` prevents leakage; reading coefficients.
 
 - [ ] Rate features from the Week 2 shortlist
@@ -89,6 +116,7 @@ Learn: how sklearn `Pipeline` prevents leakage; reading coefficients.
 - [ ] Ridge vs the best baseline, logged
 
 ## Week 7 – Model comparison (notebook)
+Notebook: `10_model_comparison.ipynb`  
 Learn: comparing models fairly.
 
 - [ ] Same harness and folds for: Ridge (reference), `HistGradientBoostingRegressor`, Poisson/Tweedie (decide how to handle negative scores)
@@ -96,6 +124,7 @@ Learn: comparing models fairly.
 - [ ] All results logged in `results/log.csv`
 
 ## Week 8 – Tuning and significance (notebook)
+Notebook: `11_tuning_and_significance.ipynb`  
 Learn: nested validation; bootstrap confidence intervals.
 
 - [ ] Tuning inside each fold uses the **last training season as validation**. The test season is never used for tuning.
@@ -104,6 +133,7 @@ Learn: nested validation; bootstrap confidence intervals.
 - [ ] Written decision: which model goes forward (if the interval includes 0, the simpler model wins)
 
 ## Week 9 – Calibration and uncertainty (notebook)
+Notebook: `12_calibration.ipynb`  
 Learn: what calibration means for a regression model; empirical coverage.
 
 - [ ] Reliability plot for the chosen model: mean predicted vs mean actual, by decile, per position
@@ -118,6 +148,7 @@ Learn: turning notebook code into tested modules.
 - [ ] Pinned versions in `requirements.txt`
 
 ## Week 11 – Final check and training script
+Notebook: `13_final_check_2025_26.ipynb`  
 Learn: reproducibility; why the final test happens once.
 
 - [ ] Locked 2025/26 check run **once**; result recorded, good or bad, next to the fold 1–5 results
